@@ -90,8 +90,11 @@ fn on_event(me,evt,ctx) {
 // Configure the existing avatar spring arm once after possession commits.
 // Camera realization and collision avoidance remain in the native camera owner.
 fn configure_follow(me) {
-    let avatar=find_path("/World/Avatar");
-    cmd("SetCameraFollow",#{camera:avatar,distance_m:14.0,height_m:0.8,
-        pitch_rad:-0.24,yaw_rad:0.0,mode:"stabilized",damping:0.92});
+    let result=cmd("SetCameraFollow",#{distance_m:14.0,height_m:1.0,
+        pitch_rad:-0.2,yaw_rad:0.0,mode:"heading",damping:0.85});
+    if result.ok!=true {throw("Roadster follow-camera setup failed: "+result.to_string());}
 }
-fn task(me,ctx) { seq([wait(0.1),once(|m| configure_follow(m))]) }
+fn task(me,ctx) {
+    // Let avatar possession commit on the next task tick, even when paused.
+    seq([once(|m| {}),once(|m| configure_follow(m))]);
+}

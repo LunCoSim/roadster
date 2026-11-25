@@ -23,7 +23,7 @@ The default scene, **Roadster Cinematic**, is an illuminated night version of th
 
 **WASD always controls the drivetrain.** Wheel torque and steering remain available in flight, but tires produce no road forces without contact. K is a held valve command: releasing it closes the lift valves. It applies fixed geometry trim at any altitude; it does not request a fixed-height jump or provide automatic attitude correction. A long hold can produce a high powered climb.
 
-The native avatar-following camera is selected automatically. Its stabilized view keeps the horizon level and shifts to the open side or below the ramp as the car climbs. Mouse look and zoom use the normal avatar controls. DriverCamera and RampOverview are also available from the camera picker. **Ctrl + P** pauses the physical simulation so you can inspect the editor and Modelica documents.
+The native avatar-following camera is selected automatically. It follows behind the car with a stable horizon, eases to the open side for the ramp and return lip, then blends back behind the car once the path is clear. Mouse look and zoom use the normal avatar controls. DriverCamera and RampOverview are also available from the camera picker. **Ctrl + P** pauses the physical simulation so you can inspect the editor and Modelica documents.
 
 ## Skill course
 
