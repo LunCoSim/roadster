@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def "World" (
+    prepend references = @./roadster_steering_check.usda@</World>
+    doc = "Roadster road handling on the asphalt runway: straight run, steady Ackermann turn and braking stop through the generic LunCoSim vehicle-handling acceptance."
+)
+{
+    over "DriverSetup"
+    {
+        uniform asset info:sourceAsset = @lunco://scenarios/tests/vehicle_handling.rhai@
+        custom rel inputs:subject = </World/Roadster>
+        custom double inputs:settleTime = 2.0
+        custom double inputs:straightThrottle = 0.25
+        custom double inputs:straightTime = 6.0
+        custom double inputs:turnThrottle = 0.03
+        custom double inputs:turnSteer = 0.07
+        custom double inputs:turnTime = 8.0
+        custom double inputs:brakeTime = 8.0
+        custom double inputs:minSpeed = 10.0
+        custom double inputs:maxStraightHeadingDeg = 1.0
+        custom double inputs:maxStraightSideslipDeg = 1.0
+        custom double inputs:minTurnYawRate = 0.1
+        custom double inputs:minYawRatio = 0.8
+        custom double inputs:maxTurnSideslipDeg = 4.0
+        custom double inputs:maxPivotOffset = 8.0
+        custom double inputs:maxStopTime = 2.5
+        custom double inputs:maxBrakeHeadingDeg = 1.0
+        custom double inputs:axleOffset = -1.375
+        custom double inputs:wheelbase = 2.75
+    }
+}

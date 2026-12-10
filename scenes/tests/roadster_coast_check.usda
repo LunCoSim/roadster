@@ -490,6 +490,7 @@ def Xform "World" (
     {
         double3 xformOp:translate = (0.0, 0.66, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
+        custom float inputs:initial_battery_soc = 0.8999999761581421
         over "Wheel_FL"
         {
         }
