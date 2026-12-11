@@ -26,3 +26,8 @@ The current validation record reports that all seven full-course criteria pass i
 - [Other scenes and project tools](docs/development.md)
 - [Sources and assumptions](references/README.md)
 - [Wheel contact and qualification](references/wheel-contact.md)
+
+## License
+
+[Apache License 2.0](LICENSE). Bundled third-party code keeps its own licence:
+CoolProp is under the MIT License, see [LICENSES/CoolProp.txt](LICENSES/CoolProp.txt).
