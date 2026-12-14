@@ -3,6 +3,7 @@
   "surfaces": [
     {
       "id": "vessel-hud",
+      "title": "Roadster HUD",
       "template": "ui/roadster_hud.html",
       "stylesheet": "ui/roadster_hud.css",
       "namespace": "vessel-hud",

@@ -58,7 +58,7 @@ fn vehicle_ui(v) {
         out.rr_air_fill = text_number(v.air_fill_percent,10.0)+"%";
         out.rr_air_width = v.air_fill_percent.to_string()+"%";
         out.rr_air_status = status;
-        out.rr_air_color = if ready {"#68e0b2"}else{"#ffc66d"};
+        out.rr_air_color = if ready {"var(--ok-color)"}else{"var(--caution-color)"};
         out.rr_fill_temperature = text_number(v.refill_target_k-273.15,10.0)+" °C";
         out.rr_cutoff_temperature = text_number(v.thermal_guard_temperature_c,10.0)+" °C";
         out.rr_temperature = text_number(v.tank_temperature_c,10.0)+" °C";
