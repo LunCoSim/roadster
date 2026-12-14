@@ -31,7 +31,18 @@ fn task(me,ctx) {
 fn on_event(me,evt,ctx) {
     if !this.done && evt.name=="simulation-object-paused" && evt.source==this.car {
         this.done=true;
-        report_verdict([t_true(false,"Course vehicle paused: "+evt.value)],
+        // A late launch meets a jump block below the ramp lip. The engine's
+        // structural-crash owner pauses the car on that impact, and that pause
+        // is the collision this fixture expects; any other pause is a failure.
+        let text=evt.value.to_string();
+        let block_crash=text.contains("structural-crash") && text.contains("/World/JumpBlock");
+        if this.expect_collision==true && block_crash {
+            emit("ROADSTER_COURSE_EVIDENCE",#{timing_offset_s:this.timing_offset,crash:text,
+                peak_cube_collision_impulse_ns:this.jump_impulse,failures:[]});
+            report_verdict([t_true(true,"Late launch crashes into a jump block")],"ROADSTER TIMING CHALLENGE","ROADSTER_COURSE");
+            return;
+        }
+        report_verdict([t_true(false,"Course vehicle paused: "+text)],
             "ROADSTER COURSE","ROADSTER_COURSE");
     }
 }
