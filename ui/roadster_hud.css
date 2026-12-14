@@ -1,5 +1,4 @@
 @import "lunco://ui/runtime_fonts.css";
-@import "lunco://ui/runtime_theme.css";
 /* Colours, spacing, radii and text sizes are theme tokens, so the HUD follows the app theme. */
 #rr-root { --ui-rr-air-width: 100%; --ui-rr-air-color: var(--ok-color); position: absolute; width: 100%; height: 100%; color: var(--text-color); }
 #rr-help { position: absolute; left: 18px; top: 54px; padding: var(--space-panel) var(--space-panel); border-radius: var(--radius-window); background-color: var(--panel-background); display: flex; flex-direction: column; row-gap: var(--space-item); }
