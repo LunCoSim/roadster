@@ -510,7 +510,7 @@ def Xform "World" (
         bool physics:rigidBodyEnabled = true
         bool physics:collisionEnabled = true
         custom bool physxRigidBody:enableCCD = true
-        custom double3 xformOp:translate = (0.0, 6.0, 0.0)
+        custom double3 xformOp:translate = (0.0, 3.0, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom rel material:binding:physics = </World/AsphaltContact>
     }
