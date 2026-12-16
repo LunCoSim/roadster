@@ -3,6 +3,10 @@ uuid = "451d16e5-f084-4050-9f4a-0e424af8f4ba"
 description = "October 2026 Tesla Roadster engineering study: Performance, Thrust and Rocket"
 version = "0.1.0"
 
+[documents]
+input_bindings = "config/input-bindings.json"
+runtime_ui = "ui/runtime_surfaces.json"
+
 [requires]
 engine = "0.6.0-dev"
 "modelica.LunCo" = "1.0.0"
