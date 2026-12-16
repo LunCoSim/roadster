@@ -211,7 +211,6 @@ def Xform "Roadster" (
     float outputs:refill_allowed
     float outputs:refill_active
     float outputs:refill_complete
-    float outputs:refill_finished
     float outputs:refill_flow_kg_s
     float outputs:service_power_w
     float outputs:service_power_mw
@@ -229,10 +228,6 @@ def Xform "Roadster" (
     float outputs:plume_side_mixing_length
     float outputs:plume_side_radius_end
     float outputs:plume_side_exit_velocity
-    float inputs:wheel_speed_left
-    float inputs:wheel_speed_left.connect = </Roadster/Wheel_RL.outputs:shaft_speed>
-    float inputs:wheel_speed_right
-    float inputs:wheel_speed_right.connect = </Roadster/Wheel_RR.outputs:shaft_speed>
     float inputs:measured_vx
     float inputs:measured_vx.connect = </Roadster.outputs:velocity_x>
     float inputs:measured_vz
@@ -424,12 +419,17 @@ def Xform "Roadster" (
     double inputs:roof_impact_normal_speed.connect = </Roadster/Body/CabinCollider.outputs:contact_approach_speed>
     custom double outputs:roof_impact_energy_j = 0.0
     custom double outputs:roof_impact_capacity_j = 0.0
-    custom float outputs:roof_impact_overload = 0.0
-    custom float outputs:service_brake_apply = 0.0
-    custom float outputs:service_brake_release = 0.0
     custom float outputs:fan_commanded = 0.0
     custom float inputs:course_transit_speed_mps = 35.0
     custom float physxVehicle:minLateralSlipDenominator = 4.0
+    custom double inputs:wheel_speed_left
+    double inputs:wheel_speed_left.connect = </Roadster/Wheel_RL.outputs:shaft_speed>
+    custom double inputs:wheel_speed_right
+    double inputs:wheel_speed_right.connect = </Roadster/Wheel_RR.outputs:shaft_speed>
+    custom double outputs:refill_finished = 0.0
+    custom double outputs:roof_impact_overload = 0.0
+    custom double outputs:service_brake_apply = 0.0
+    custom double outputs:service_brake_release = 0.0
     variantSet "trim" = {
         "Performance" {
             float inputs:boost_available = 0.0
@@ -1083,8 +1083,8 @@ def Xform "Roadster" (
     {
         uniform token lunco:event:name = "roadster_air_refilled"
         uniform bool lunco:event:latched = false
-        float inputs:trigger
-        float inputs:trigger.connect = </Roadster.outputs:refill_finished>
+        double inputs:trigger
+        double inputs:trigger.connect = </Roadster.outputs:refill_finished>
     }
     def Xform "Adhesion" (
         prepend references = @../components/FanAdhesion.usda@</FanAdhesion>
@@ -1102,22 +1102,22 @@ def Xform "Roadster" (
     {
         uniform token lunco:event:name = "roadster.roof-overload"
         uniform bool lunco:event:latched = true
-        float inputs:trigger = 0.0
-        float inputs:trigger.connect = </Roadster.outputs:roof_impact_overload>
+        double inputs:trigger
+        double inputs:trigger.connect = </Roadster.outputs:roof_impact_overload>
     }
     def LunCoEvent "ServiceBrakeApply"
     {
         uniform token lunco:event:name = "roadster.service-brake.apply"
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Roadster.outputs:service_brake_apply>
+        double inputs:trigger
+        double inputs:trigger.connect = </Roadster.outputs:service_brake_apply>
     }
     def LunCoEvent "ServiceBrakeRelease"
     {
         uniform token lunco:event:name = "roadster.service-brake.release"
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Roadster.outputs:service_brake_release>
+        double inputs:trigger
+        double inputs:trigger.connect = </Roadster.outputs:service_brake_release>
     }
     def Xform "FrontLightbar"
     {

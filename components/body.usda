@@ -443,6 +443,7 @@ def Xform "Body" (
         uniform token subdivisionScheme = "none"
         uniform bool doubleSided = true
         custom rel material:binding = </Body/Looks/White>
+        custom bool physics:collisionEnabled = false
     }
     def Cylinder "WheelhouseLF"
     {
@@ -453,6 +454,7 @@ def Xform "Body" (
         custom double3 xformOp:translate = (-0.68, -0.145, -1.375)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom rel material:binding = </Body/Looks/Carbon>
+        custom bool physics:collisionEnabled = false
     }
     def Cylinder "WheelhouseLR"
     {
@@ -463,6 +465,7 @@ def Xform "Body" (
         custom double3 xformOp:translate = (-0.68, -0.145, 1.375)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom rel material:binding = </Body/Looks/Carbon>
+        custom bool physics:collisionEnabled = false
     }
     def Cylinder "WheelhouseRF"
     {
@@ -473,6 +476,7 @@ def Xform "Body" (
         custom double3 xformOp:translate = (0.68, -0.145, -1.375)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom rel material:binding = </Body/Looks/Carbon>
+        custom bool physics:collisionEnabled = false
     }
     def Cylinder "WheelhouseRR"
     {
@@ -483,6 +487,7 @@ def Xform "Body" (
         custom double3 xformOp:translate = (0.68, -0.145, 1.375)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom rel material:binding = </Body/Looks/Carbon>
+        custom bool physics:collisionEnabled = false
     }
     def Xform "RevealShell"
     {
