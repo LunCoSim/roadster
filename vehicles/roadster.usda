@@ -436,6 +436,7 @@ def Xform "Roadster" (
             float inputs:lift_available = 0.0
             custom float inputs:rear_tank_volume = 0.20000000298023224
             custom float inputs:cabin_tank_volume = 0.4000000059604645
+            custom float physxVehicle:minActiveLongitudinalSlipDenominator = 4.0
         }
         "Thrust" {
             float inputs:boost_available = 1.0
