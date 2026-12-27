@@ -12,23 +12,7 @@ def Xform "World" (
     over "Sun"
     {
         float inputs:intensity = 5.0
-        color3f inputs:color = (1.0, 0.9649999737739563, 0.9300000071525574)
         double3 xformOp:rotateXYZ = (-24.0, -55.0, 0.0)
-    }
-    over "Fill"
-    {
-        float inputs:intensity = 0.800000011920929
-        color3f inputs:color = (0.6800000071525574, 0.7900000214576721, 1.0)
-    }
-    over "EarthSky"
-    {
-        over "Look"
-        {
-            over "Shader"
-            {
-                float inputs:brightness = 0.0007999999797903001
-            }
-        }
     }
     over "Ground" (
         prepend apiSchemas = ["PhysicsCollisionAPI", "LunCoTerrainAPI", "MaterialBindingAPI"]

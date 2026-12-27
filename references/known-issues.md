@@ -14,4 +14,4 @@ production repair.
 
 ## Jet plume clipping
 
-`tools/air_jet_occlusion.rhai` authors one native `SurfaceProbe` per jet. Each probe measures along the jet mesh's local +Y axis; the owning body is excluded. The plume shader stops at the nearest measured solid, while a missed query retains the authored plume length. This is a visibility effect, not CFD or a force calculation.
+The jets are volumes (`shaders/air_jet.wesl` on `outputs:volume`). A jet ends at the nearest opaque surface in each pixel. This is a visibility effect, not CFD or a force calculation.

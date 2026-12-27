@@ -24,8 +24,7 @@ def save_scene_as(query, doc_id, destination):
         rewritten.add(asset)
         return namespace + (source.parent / asset).resolve().relative_to(ROOT).as_posix()
 
-    for path in ['/World', '/World/Roadster', '/World/EarthSky/Look/Shader',
-                 '/World/DriverSetup', '/World/Scenario/Launch', '/World/CourseRuntime/Program']:
+    for path in ['/World', '/World/Roadster', '/World/DriverSetup', '/World/Scenario/Launch', '/World/CourseRuntime/Program']:
         prim = query('InspectUsdDocument', doc_id=doc_id, path=path)['prim']
         for attribute in prim['attributes']:
             if attribute['type'] != 'asset' or not attribute['authored']['root']:

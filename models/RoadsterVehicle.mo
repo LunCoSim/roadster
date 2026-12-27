@@ -411,6 +411,7 @@ model RoadsterVehicle
   output Real plume_side_mixing_length;
   output Real plume_side_radius_end;
   output Real plume_side_exit_velocity;
+  output Real clock_s "Simulated time; moves the pattern of the air jets";
   output Real torque_left;
   output Real torque_right;
   output Real freewheel_torque;
@@ -591,6 +592,7 @@ equation
   plume_side_mixing_length = powertrain.side_nozzle.mixing_length;
   plume_side_radius_end = powertrain.side_nozzle.radius_end;
   plume_side_exit_velocity = powertrain.side_nozzle.exit_velocity;
+  clock_s = time;
   speed_mps = sqrt(measured_vx*measured_vx+measured_vy*measured_vy+measured_vz*measured_vz);
   longitudinal_speed_mps = abs(velocity_forward);
   speed_kmh = 3.6*speed_mps;

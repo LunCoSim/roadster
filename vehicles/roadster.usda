@@ -228,6 +228,7 @@ def Xform "Roadster" (
     float outputs:plume_side_mixing_length
     float outputs:plume_side_radius_end
     float outputs:plume_side_exit_velocity
+    float outputs:clock_s
     float inputs:measured_vx
     float inputs:measured_vx.connect = </Roadster.outputs:velocity_x>
     float inputs:measured_vz
@@ -462,6 +463,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet1"
                 {
@@ -479,6 +482,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet2"
                 {
@@ -496,6 +501,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet3"
                 {
@@ -513,6 +520,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
             }
         }
@@ -548,6 +557,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet1"
                 {
@@ -565,6 +576,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet2"
                 {
@@ -582,6 +595,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet3"
                 {
@@ -599,6 +614,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
             }
             def Xform "PerimeterThrusters" (
@@ -621,6 +638,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet1"
                 {
@@ -638,6 +657,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet2"
                 {
@@ -655,6 +676,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet3"
                 {
@@ -672,6 +695,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_rear_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_rear_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet4"
                 {
@@ -689,6 +714,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_side_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_side_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
                 over "Jet5"
                 {
@@ -706,6 +733,8 @@ def Xform "Roadster" (
                     float inputs:radius_end.connect = </Roadster.outputs:plume_side_radius_end>
                     float inputs:exit_velocity
                     float inputs:exit_velocity.connect = </Roadster.outputs:plume_side_exit_velocity>
+                    float inputs:clock_s
+                    float inputs:clock_s.connect = </Roadster.outputs:clock_s>
                 }
             }
         }
